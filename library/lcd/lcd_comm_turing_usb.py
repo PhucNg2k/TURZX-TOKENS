@@ -35,8 +35,9 @@ import usb.util
 from Crypto.Cipher import DES
 from PIL import Image
 
+import logging
 from library.lcd.lcd_comm import Orientation, LcdComm
-from library.log import logger
+logger = logging.getLogger(__name__)
 
 VENDOR_ID = 0x1cbe
 

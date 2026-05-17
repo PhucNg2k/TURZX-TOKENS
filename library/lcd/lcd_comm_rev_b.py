@@ -21,9 +21,10 @@
 
 from serial.tools.list_ports import comports
 
+import logging
 from library.lcd.lcd_comm import *
 from library.lcd.serialize import image_to_RGB565, chunked
-from library.log import logger
+logger = logging.getLogger(__name__)
 
 
 class Command(IntEnum):

@@ -38,7 +38,8 @@ from uptime import uptime
 
 import library.config as config
 from library.display import display
-from library.log import logger
+import logging
+logger = logging.getLogger(__name__)
 
 DEFAULT_HISTORY_SIZE = 10
 

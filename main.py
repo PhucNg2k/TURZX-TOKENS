@@ -47,7 +47,8 @@ try:
         import win32con
         import win32gui
 
-    from library.log import logger
+    import logging
+    import library.log
     import library.scheduler as scheduler
     from library.display import display
 
@@ -68,6 +69,8 @@ except:
     pass
 
 MAIN_DIRECTORY = Path(__file__).resolve().parent
+
+logger = logging.getLogger(__name__)
 
 if __name__ == "__main__":
 

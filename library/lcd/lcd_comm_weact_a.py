@@ -3,10 +3,11 @@
 
 import struct
 
+import logging
 from serial.tools.list_ports import comports
 
 from library.lcd.lcd_comm import *
-from library.log import logger
+logger = logging.getLogger(__name__)
 from library.lcd import serialize
 #import fastlz
 

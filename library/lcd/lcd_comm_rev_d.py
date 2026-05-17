@@ -18,13 +18,14 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+import logging
 from enum import Enum
 
 from serial.tools.list_ports import comports
 
 from library.lcd.lcd_comm import *
 from library.lcd.serialize import image_to_RGB565, chunked
-from library.log import logger
+logger = logging.getLogger(__name__)
 
 
 class Command(Enum):

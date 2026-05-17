@@ -22,17 +22,35 @@
 import locale
 import logging
 from logging.handlers import RotatingFileHandler
+import os
+from pathlib import Path
+
+
+MAIN_DIRECTORY = Path(__file__).resolve().parent.parent
+
+LOG_FILENAME = (MAIN_DIRECTORY / 'turing_log.log').resolve()
+
+if os.path.exists(LOG_FILENAME):
+    os.remove(LOG_FILENAME)
+    print(f"Remove logfile {LOG_FILENAME}")
+
 
 # use current locale for date/time formatting in logs
 locale.setlocale(locale.LC_ALL, '')
 
+root_logger = logging.getLogger()
+for handler in list(root_logger.handlers):
+    root_logger.removeHandler(handler)
+
 logging.basicConfig(  # format='%(asctime)s [%(levelname)s] %(message)s in %(pathname)s:%(lineno)d',
-    format="%(asctime)s [%(levelname)s] %(message)s",
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     handlers=[
-        RotatingFileHandler("log.log", maxBytes=1000000, backupCount=0),  # Log in textfile max 1MB
+        RotatingFileHandler(LOG_FILENAME, mode='w', maxBytes=1000000, backupCount=1),  # Log in textfile max 1MB
         logging.StreamHandler()  # Log also in console
     ],
     datefmt='%x %X')
+
+root_logger.setLevel(logging.DEBUG)
 
 logger = logging.getLogger('turing')
 logger.setLevel(logging.DEBUG)  # Lowest log level : print all messages

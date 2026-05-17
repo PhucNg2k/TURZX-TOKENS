@@ -32,9 +32,10 @@ from typing import Tuple
 import GPUtil
 # CPU & disk sensors
 import psutil
+import logging
 
 import library.sensors.sensors as sensors
-from library.log import logger
+logger = logging.getLogger(__name__)
 
 # AMD GPU on Linux
 try:

@@ -31,10 +31,11 @@ from typing import Tuple
 
 import clr  # Clr is from pythonnet package. Do not install clr package
 import psutil
+import logging
 from win32api import *
 
 import library.sensors.sensors as sensors
-from library.log import logger
+logger = logging.getLogger(__name__)
 
 # Import LibreHardwareMonitor dll to Python
 lhm_dll = os.getcwd() + '\\external\\LibreHardwareMonitor\\LibreHardwareMonitorLib.dll'

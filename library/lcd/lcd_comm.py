@@ -30,10 +30,11 @@ from abc import ABC, abstractmethod
 from enum import IntEnum
 from typing import Tuple, List, Optional, Dict
 
+import logging
 import serial
 from PIL import Image, ImageDraw, ImageFont
 
-from library.log import logger
+logger = logging.getLogger(__name__)
 from library.lcd.color import Color, parse_color
 
 

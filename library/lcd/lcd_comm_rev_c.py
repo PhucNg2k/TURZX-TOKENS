@@ -28,12 +28,13 @@ from math import ceil
 from typing import Optional, Tuple
 
 import serial
+import logging
 from PIL import Image
 from serial.tools.list_ports import comports
 
 from library.lcd.lcd_comm import Orientation, LcdComm
 from library.lcd.serialize import image_to_BGRA, image_to_BGR, chunked
-from library.log import logger
+logger = logging.getLogger(__name__)
 
 
 class Count:

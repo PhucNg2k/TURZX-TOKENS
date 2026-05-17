@@ -39,7 +39,8 @@ from library.lcd.lcd_comm_turing_usb import LcdCommTuringUSB
 from library.lcd.lcd_comm_weact_a import LcdCommWeActA
 from library.lcd.lcd_comm_weact_b import LcdCommWeActB
 from library.lcd.lcd_simulated import LcdSimulated
-from library.log import logger
+import logging
+logger = logging.getLogger(__name__)
 
 # Set your COM port e.g. COM3 for Windows, /dev/ttyACM0 for Linux, etc.
 # Use AUTO for COM port auto-discovery (may not work on every setup) or if device is not detected as a COM port

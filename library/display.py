@@ -28,8 +28,12 @@ from library.lcd.lcd_comm_rev_d import LcdCommRevD
 from library.lcd.lcd_comm_weact_a import LcdCommWeActA
 from library.lcd.lcd_comm_weact_b import LcdCommWeActB
 from library.lcd.lcd_simulated import LcdSimulated
-from library.log import logger
+#from library.log import logger
 
+
+import logging 
+
+logger = logging.getLogger(__name__)
 
 def _get_full_path(path, name):
     if name:

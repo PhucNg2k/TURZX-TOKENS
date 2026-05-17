@@ -1,12 +1,13 @@
 # Copyright (C) 2024-2024  WeAct Studio
 # Imported from https://github.com/WeActStudio/WeActStudio.SystemMonitor
 
+import logging
 import struct
 
 from serial.tools.list_ports import comports
 
 from library.lcd.lcd_comm import *
-from library.log import logger
+logger = logging.getLogger(__name__)
 from library.lcd import serialize
 #import fastlz
 

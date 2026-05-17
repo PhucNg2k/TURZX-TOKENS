@@ -26,7 +26,11 @@ import sys
 from pathlib import Path
 import yaml
 
-from library.log import logger
+#from library.log import logger
+
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def load_yaml(configfile):
